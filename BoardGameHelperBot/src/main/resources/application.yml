@@ -1,0 +1,3 @@
+telegram:
+  bot-name: ${BOT_NAME:boardgame_helper_bot}
+  token: ${BOT_TOKEN}
