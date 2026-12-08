@@ -2,6 +2,9 @@ spring:
   config:
     import: optional:file:./.env[.properties]
 
+bgg:
+  token: ${BGG_TOKEN:}
+
 telegram:
   bot-name: ${BOT_NAME:boardgame_helper_bot}
   token: ${BOT_TOKEN}
