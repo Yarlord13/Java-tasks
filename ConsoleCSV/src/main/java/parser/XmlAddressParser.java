@@ -18,11 +18,11 @@ import java.util.List;
 
 public final class XmlAddressParser implements AddressParser {
 
-    private static final String Item_tag = "item";
-    private static final String Attr_city = "city";
-    private static final String Attr_street = "street";
-    private static final String Attr_house = "house";
-    private static final String Attr_floor = "floor";
+    private static final String ITEM_TAG = "item";
+    private static final String ATTR_CITY = "city";
+    private static final String ATTR_STREET = "street";
+    private static final String ATTR_HOUSE = "house";
+    private static final String ATTR_FLOOR = "floor";
 
     @Override
     public List<Address> parse(Path filePath) throws IOException {
@@ -35,7 +35,7 @@ public final class XmlAddressParser implements AddressParser {
             DocumentBuilder builder = factory.newDocumentBuilder();
             Document document = builder.parse(in);
 
-            NodeList items = document.getElementsByTagName(Item_tag);
+            NodeList items = document.getElementsByTagName(ITEM_TAG);
             List<Address> records = new ArrayList<>(items.getLength());
             for (int i = 0; i < items.getLength(); i++) {
                 Element item = (Element) items.item(i);
@@ -52,10 +52,10 @@ public final class XmlAddressParser implements AddressParser {
 
     private Address toRecord(Element item) {
         try {
-            String city = item.getAttribute(Attr_city).trim();
-            String street = item.getAttribute(Attr_street).trim();
-            int house = Integer.parseInt(item.getAttribute(Attr_house).trim());
-            int floor = Integer.parseInt(item.getAttribute(Attr_floor).trim());
+            String city = item.getAttribute(ATTR_CITY).trim();
+            String street = item.getAttribute(ATTR_STREET).trim();
+            int house = Integer.parseInt(item.getAttribute(ATTR_HOUSE).trim());
+            int floor = Integer.parseInt(item.getAttribute(ATTR_FLOOR).trim());
             if (city.isEmpty() || street.isEmpty()) {
                 return null;
             }
