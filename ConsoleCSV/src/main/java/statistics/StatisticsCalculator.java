@@ -2,16 +2,20 @@ package statistics;
 
 import domain.Address;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 public final class StatisticsCalculator {
-    private static final int Min_floor = 1;
-    private static final int Max_floor = 5;
+    private static final int MIN_FLOOR = 1;
+    private static final int MAX_FLOOR = 5;
     
-    public StatisticsResult calculate(List<Address> records, long processingNanos) {
+    public StatisticsResult calculate(List<Address> records) {
         List<Map.Entry<Address, Integer>> duplicates = findDuplicates(records);
         Map<String, Map<Integer, Integer>> floors = countFloorsByCity(records);
-        return new StatisticsResult(records.size(), duplicates, floors, processingNanos);
+        return new StatisticsResult(records.size(), duplicates, floors, 0L);
     }
     
     private List<Map.Entry<Address, Integer>> findDuplicates(List<Address> records) {
@@ -33,7 +37,7 @@ public final class StatisticsCalculator {
         Map<String, Map<Integer, Integer>> result = new TreeMap<>();
         for (Address record : records) {
             int floor = record.getFloor();
-            if (floor < Min_floor || floor > Max_floor) {
+            if (floor < MIN_FLOOR || floor > MAX_FLOOR) {
                 continue;
             }
             Map<Integer, Integer> cityFloors = result.computeIfAbsent(
@@ -45,7 +49,7 @@ public final class StatisticsCalculator {
 
     private static Map<Integer, Integer> createEmptyFloorMap() {
         Map<Integer, Integer> floors = new TreeMap<>();
-        for (int i = Min_floor; i <= Max_floor; i++) {
+        for (int i = MIN_FLOOR; i <= MAX_FLOOR; i++) {
             floors.put(i, 0);
         }
         return floors;
