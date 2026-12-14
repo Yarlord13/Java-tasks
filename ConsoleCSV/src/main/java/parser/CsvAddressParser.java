@@ -16,24 +16,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class CsvAddressParser implements AddressParser {
-    private static final char Separator = ';';
-    private static final char Quote_char = '"';
-    private static final int Expected_columns = 4;
-    private static final int Header_lines = 1;
+    private static final char SEPARATOR = ';';
+    private static final char QUOTE_CHAR = '"';
+    private static final int EXPECTED_COLUMNS = 4;
+    private static final int HEADER_LINES = 1;
 
     @Override
     public List<Address> parse(Path filePath) throws IOException {
         List<Address> records = new ArrayList<>();
 
         CSVParser parser = new CSVParserBuilder()
-                                .withSeparator(Separator)
-                                .withQuoteChar(Quote_char)
+                                .withSeparator(SEPARATOR)
+                                .withQuoteChar(QUOTE_CHAR)
                                 .build();
 
         try (Reader reader = Files.newBufferedReader(filePath, StandardCharsets.UTF_8);
              CSVReader csvReader = new CSVReaderBuilder(reader)
                                         .withCSVParser(parser)
-                                        .withSkipLines(Header_lines)
+                                        .withSkipLines(HEADER_LINES)
                                         .build()) {
 
             String[] line;
@@ -44,13 +44,13 @@ public final class CsvAddressParser implements AddressParser {
                 }
             }
         } catch (CsvValidationException e) {
-            throw new RuntimeException(e);
+            throw new IOException("Некорректная CSV-строка в " + filePath, e);
         }
         return records;
     }
 
     private Address toRecord(String[] line) {
-        if (line.length < Expected_columns) {
+        if (line.length < EXPECTED_COLUMNS) {
             return null;
         }
         try {
