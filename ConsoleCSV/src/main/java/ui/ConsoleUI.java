@@ -112,16 +112,18 @@ public final class ConsoleUI {
             long startNanos = System.nanoTime();
             AddressParser parser = ParserFactory.forPath(path);
             List<Address> records = parser.parse(path);
-            long parsingNanos = System.nanoTime() - startNanos;
 
-            StatisticsResult result = statisticsCalculator.calculate(records, parsingNanos);
+            StatisticsResult stats = statisticsCalculator.calculate(records);
+            long processingNanos = System.nanoTime() - startNanos;
+
+            StatisticsResult result = new StatisticsResult(
+                    stats.totalRecords(), stats.duplicates(),
+                    stats.floorDistribution(), processingNanos);
             printStatistics(result);
         } catch (IllegalArgumentException e) {
             System.err.println("Ошибка: " + e.getMessage());
         } catch (IOException e) {
             System.err.println("Ошибка чтения файла: " + e.getMessage());
-        } catch (Exception e) {
-            System.err.println("Непредвиденная ошибка при обработке файла: " + e.getMessage());
         }
     }
 
